@@ -1,0 +1,15 @@
+<div class="auth-container">
+
+  <h2>Login</h2>
+
+  <input [(ngModel)]="username" placeholder="Username">
+  <input type="password" [(ngModel)]="password" placeholder="Password">
+
+  <button (click)="login()">Login</button>
+
+  <p class="link">
+    Нет аккаунта?
+    <a routerLink="/register">Register</a>
+  </p>
+
+</div>

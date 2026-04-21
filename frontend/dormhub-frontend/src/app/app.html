@@ -1,0 +1,27 @@
+<nav class="navbar">
+
+  <div class="logo">
+    DormHub
+  </div>
+
+  <div class="nav-links">
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/requests" routerLinkActive="active">Requests</a>
+  </div>
+
+  <div class="nav-right">
+
+    <a routerLink="/profile" class="profile-btn">
+      👤 {{ getUsername() || 'Profile' }}
+    </a>
+
+    <button class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+
+  </div>
+
+</nav>
+
+<router-outlet></router-outlet>
+

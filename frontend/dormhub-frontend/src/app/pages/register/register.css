@@ -1,0 +1,20 @@
+.auth-container {
+  max-width: 350px;
+  margin: 80px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+button {
+  background: #4cafef;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+}

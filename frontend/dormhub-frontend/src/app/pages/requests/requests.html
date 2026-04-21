@@ -1,0 +1,116 @@
+<div class="container">
+
+  <h2>Create Request</h2>
+
+  <div class="create-bar">
+    <input [(ngModel)]="title" placeholder="Title" />
+    <input [(ngModel)]="description" placeholder="Description" />
+    <button (click)="createRequest()">Create</button>
+  </div>
+
+  <hr>
+
+  <h2>List of Requests</h2>
+
+  <div class="filters">
+  <button 
+    [class.active]="filter==='all'" 
+    (click)="filter='all'"
+  >All</button>
+
+  <button 
+    [class.active]="filter==='others'" 
+    (click)="filter='others'"
+  >Others</button>
+
+  <button 
+    [class.active]="filter==='my'" 
+    (click)="filter='my'"
+  >My</button>
+
+  <button 
+    [class.active]="filter==='active'" 
+    (click)="filter='active'"
+  >Active</button>
+
+  <button 
+    [class.active]="filter==='accepted'" 
+    (click)="filter='accepted'"
+  >Accepted</button>
+</div>
+
+  <div class="requests-grid">
+
+    <div class="request-card" [ngClass]="{ 'accepted-card': !r.is_active }" *ngFor="let r of filteredRequests">
+
+      <div class="card-top">
+        <h3>{{ r.title }}</h3>
+        <span class="status" [ngClass]="r.is_active ? 'active' : 'accepted'">
+          {{ r.is_active ? 'Active' : 'Accepted' }}
+        </span>
+      </div>
+
+      <p class="desc">{{ r.description }}</p>
+
+      <p class="author">👤 {{ r.owner }}</p>
+
+      <p class="date">
+        📅 {{ r.created_at | date:'short' }}
+      </p>
+
+      <p class="accepted-info" *ngIf="!r.is_active">
+        ✅ Accepted by <b>{{ r.accepted_by }}</b>
+      </p>
+
+      <p class="date" *ngIf="!r.is_active">
+        ⏱ {{ r.accepted_at | date:'short' }}
+      </p>
+
+      <!-- 🔥 ACTIONS -->
+      <div class="actions">
+
+        <!-- МОЙ -->
+        <ng-container *ngIf="r.owner === currentUser; else otherUser">
+
+          <button class="edit" (click)="editRequest(r)">Edit</button>
+          <button class="delete" (click)="deleteRequest(r.id)">Delete</button>
+
+        </ng-container>
+
+        <!-- ЧУЖОЙ -->
+        <ng-template #otherUser>
+
+          <button class="accept" *ngIf="r.is_active" (click)="accept(r.id)">
+            Accept
+          </button>
+
+          <button class="contact" (click)="openContact(r)">
+            Interested
+          </button>
+
+        </ng-template>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 🔥 MODAL -->
+<div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()">
+
+  <div class="modal" (click)="$event.stopPropagation()">
+
+    <h3>Contact Seller</h3>
+
+    <p>👤 Username: <b>{{ selectedRequest?.owner }}</b></p>
+
+    <p>📩 Telegram: <b>@{{ selectedRequest?.owner }}</b></p>
+
+    <button (click)="closeModal()">Close</button>
+
+  </div>
+
+</div>

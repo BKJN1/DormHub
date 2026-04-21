@@ -1,0 +1,115 @@
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
+}
+
+/* контейнер */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* заголовки */
+h1, h2 {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  width: 260px;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+button {
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+/* create / accept */
+.green {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.green:hover {
+  opacity: 0.9;
+}
+
+/* edit */
+.blue {
+  background: #3b82f6;
+  color: white;
+}
+
+/* delete */
+.red {
+  background: #ef4444;
+  color: white;
+}
+
+/* secondary */
+.gray {
+  background: #374151;
+  color: white;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.form input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.form button {
+  padding: 12px 20px;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.accepted {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
