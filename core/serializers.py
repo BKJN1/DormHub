@@ -2,7 +2,6 @@ from rest_framework import serializers
 from .models import Product, Category, Request, RequestResponse
 
 
-# 🔹 ModelSerializer (как требуют)
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
@@ -22,9 +21,8 @@ class RequestSerializer(serializers.ModelSerializer):
     owner = serializers.CharField(source='owner.username', read_only=True)
     class Meta:
         model = Request
-        fields = '__all__'  # 🔥 чтобы не забыть поля
+        fields = '__all__' 
 
-# 🔹 обычный Serializer (как требуют)
 class RequestResponseSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
     request = serializers.IntegerField()
@@ -32,14 +30,12 @@ class RequestResponseSerializer(serializers.Serializer):
     message = serializers.CharField()
     created_at = serializers.DateTimeField(read_only=True)
 
-# 🔥 1. Обычный serializer для Product
 class ProductSimpleSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     title = serializers.CharField()
     price = serializers.IntegerField()
 
 
-# 🔥 2. Обычный serializer для Request
 class RequestSimpleSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     title = serializers.CharField()

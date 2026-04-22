@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterModule], // 🔥 ВОТ ЭТО КЛЮЧ
+  imports: [RouterModule], 
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

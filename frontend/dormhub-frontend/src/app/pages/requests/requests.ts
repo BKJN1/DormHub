@@ -18,7 +18,7 @@ export class RequestsComponent implements OnInit {
   title: string = '';
   description: string = '';
 
-  editingId: number | null = null; // ✅ ВНЕ функций
+  editingId: number | null = null; 
   currentUser = '';
   filter: string = 'all';
 
@@ -29,11 +29,9 @@ export class RequestsComponent implements OnInit {
     this.loadRequests();
   }
 
-  // 🔥 LOAD
   loadRequests() {
     this.api.getRequests().subscribe((data: any) => {
 
-      // 🔥 СОРТИРОВКА
       this.requests = data.sort((a: any, b: any) => {
         return Number(b.is_active) - Number(a.is_active);
       });
@@ -42,7 +40,6 @@ export class RequestsComponent implements OnInit {
     });
   }
 
-  // 🔥 CREATE + UPDATE
   createRequest() {
     const data = {
       title: this.title,
@@ -50,13 +47,11 @@ export class RequestsComponent implements OnInit {
     };
 
     if (this.editingId !== null) {
-      // UPDATE
       this.api.updateRequest(this.editingId, data).subscribe(() => {
         this.resetForm();
         this.loadRequests();
       });
     } else {
-      // CREATE
       this.api.createRequest(data).subscribe(() => {
         this.resetForm();
         this.loadRequests();
@@ -64,14 +59,12 @@ export class RequestsComponent implements OnInit {
     }
   }
 
-  // 🔥 EDIT
   editRequest(r: any) {
     this.title = r.title;
     this.description = r.description;
     this.editingId = r.id;
   }
 
-  // 🔥 DELETE
   deleteRequest(id: number) {
     if (confirm('Delete this request?')) {
       this.api.deleteRequest(id).subscribe(() => {
@@ -80,30 +73,25 @@ export class RequestsComponent implements OnInit {
     }
   }
 
-  // 🔥 RESET
   resetForm() {
     this.title = '';
     this.description = '';
     this.editingId = null;
   }
 
-  // 🔥 ACCEPT
   accept(id: number) {
     this.api.acceptRequest(id).subscribe(() => {
       this.loadRequests();
     });
   }
 
-  // 🔥 CONTACT
   showContact(request: any) {
     alert(`Telegram: @${request.owner}`);
   }
 
-  // 🔥 FILTER
 
 get filteredRequests() {
 
-  // 🔥 сначала сортировка (active сверху)
   let sorted = [...this.requests].sort((a, b) => {
     return (b.is_active ? 1 : 0) - (a.is_active ? 1 : 0);
   });

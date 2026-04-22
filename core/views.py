@@ -12,6 +12,7 @@ from rest_framework.permissions import BasePermission
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.decorators import api_view
+from .serializers import ProductSimpleSerializer
 
 from .models import Product, Category, Request, RequestResponse
 from .serializers import (
@@ -21,8 +22,6 @@ from .serializers import (
     RequestResponseSerializer
 )
 
-
-# 🔹 FBV (как требуют)
 
 @api_view(['GET', 'POST'])
 def product_list(request):
@@ -40,7 +39,6 @@ def product_list(request):
             serializer.save(owner=request.user)
             return Response(serializer.data)
 
-        # 🔥 ВАЖНО: ДОБАВЬ ЭТО
         return Response(serializer.errors, status=400)
 
 
@@ -110,7 +108,7 @@ def accept_request(request, pk):
     if req.is_active:
         req.is_active = False
         req.accepted_by = request.user
-        req.accepted_at = timezone.now()  # 🔥 ВАЖНО
+        req.accepted_at = timezone.now()  
         req.save()
 
     return Response({'status': 'accepted'})
@@ -147,7 +145,6 @@ def category_list(request):
     serializer = CategorySerializer(categories, many=True)
     return Response(serializer.data)
 
-# 🔹 CBV (как требуют)
 
 class ProductDetail(APIView):
     permission_classes = [IsAuthenticated]
@@ -157,7 +154,7 @@ class ProductDetail(APIView):
 
     def get(self, request, pk):
         product = self.get_object(pk)
-        serializer = ProductSimpleSerializer(products, many=True)
+        serializer = ProductSimpleSerializer(product)
         return Response(serializer.data)
 
     def put(self, request, pk):

@@ -18,7 +18,7 @@ export class ProfileComponent implements OnInit {
   oldUsername = '';
   oldEmail = '';
 
-  editMode = false; // 🔥 режим редактирования
+  editMode = false;
 
   constructor(private api: ApiService, private cdr: ChangeDetectorRef) { }
 
@@ -37,7 +37,7 @@ export class ProfileComponent implements OnInit {
         this.username = data.username;
         this.email = data.email;
 
-        this.cdr.detectChanges(); // 🔥 ВОТ ЭТО ФИКСИТ ВСЁ
+        this.cdr.detectChanges(); 
       },
       error: (err) => {
         console.log(err);
@@ -52,7 +52,6 @@ export class ProfileComponent implements OnInit {
   }).subscribe({
     next: (res: any) => {
 
-      // 🔥 ВАЖНО — обновляем localStorage
       localStorage.setItem('username', this.username);
 
       alert('Saved ✅');

@@ -13,7 +13,6 @@
   box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 
-/* AVATAR */
 .avatar {
   width: 80px;
   height: 80px;
@@ -28,7 +27,6 @@
   margin: 0 auto 15px;
 }
 
-/* TEXT */
 .profile-card h2 {
   margin: 10px 0 5px;
 }
@@ -38,7 +36,6 @@
   font-size: 14px;
 }
 
-/* BUTTONS */
 .actions button,
 .buttons button {
   margin-top: 15px;
@@ -49,7 +46,6 @@
   cursor: pointer;
 }
 
-/* COLORS */
 .actions button {
   background: #00a884;
   color: white;
@@ -64,7 +60,6 @@
   background: #ddd;
 }
 
-/* INPUTS */
 .edit-form input {
   width: 100%;
   padding: 10px;

@@ -11,7 +11,6 @@ hr {
   background: linear-gradient(to right, transparent, #d1d5db, transparent);
 }
 
-/* CREATE BAR */
 .create-bar {
   display: flex;
   gap: 12px;
@@ -20,7 +19,7 @@ hr {
 
 .filters {
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* 🔥 фикс */
+  grid-template-columns: repeat(5, 1fr); 
   gap: 12px;
   margin-bottom: 20px;
 }
@@ -39,7 +38,6 @@ hr {
   background: #d1d5db;
 }
 
-/* 🔥 АКТИВНАЯ КНОПКА */
 .filters button.active {
   background: #10b981;
   color: white;
@@ -75,7 +73,6 @@ hr {
   background: #019874;
 }
 
-/* GRID как в products */
 .requests-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -99,7 +96,6 @@ h2 {
 }
 
 
-/* CARD */
 .request-card {
   background: white;
   border-radius: 14px;
@@ -110,7 +106,7 @@ h2 {
   flex-direction: column;
   justify-content: space-between;
 
-  min-height: 260px; /* 🔥 фикс высота */
+  min-height: 260px;
   transition: 0.2s;
 }
 
@@ -119,32 +115,27 @@ h2 {
   box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
 
-/* CONTENT */
 .card-content {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-/* TITLE */
 .request-card h3 {
   margin: 0;
 }
 
-/* DESCRIPTION */
 .desc {
   color: #555;
   font-size: 14px;
-  min-height: 40px; /* 🔥 выравнивание */
+  min-height: 40px; 
 }
 
-/* AUTHOR */
 .author {
   font-size: 13px;
   color: gray;
 }
 
-/* STATUS */
 .status {
   font-size: 12px;
   padding: 4px 8px;
@@ -161,21 +152,18 @@ h2 {
   color: #555;
 }
 
-/* TOP */
 .card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-/* ACTIONS — ВСЕГДА ВНИЗУ */
 .actions {
   display: flex;
   gap: 8px;
-  margin-top: auto; /* 🔥 КЛЮЧ */
+  margin-top: auto; 
 }
 
-/* BUTTONS */
 button {
   flex: 1;
   padding: 8px;
@@ -204,12 +192,10 @@ button {
   color: white;
 }
 
-/* ACCEPTED CARD */
 .accepted-card {
   opacity: 0.7;
 }
 
-/* BACKDROP */
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -225,7 +211,6 @@ button {
   z-index: 1000;
 }
 
-/* MODAL */
 .modal {
   background: white;
   padding: 25px;
@@ -249,7 +234,6 @@ button {
   cursor: pointer;
 }
 
-/* ANIMATION */
 @keyframes fadeIn {
   from {
     transform: scale(0.9);

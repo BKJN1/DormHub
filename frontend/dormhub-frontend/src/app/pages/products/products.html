@@ -2,7 +2,6 @@
 
   <h2>Create Product</h2>
 
-  <!-- CREATE BLOCK -->
   <div class="create-bar">
     <input [(ngModel)]="title" placeholder="Title">
     <input [(ngModel)]="description" placeholder="Description">
@@ -37,7 +36,6 @@
   (click)="filter='my'">My</button>
 </div>
 
-  <!-- GRID -->
   <div class="products-grid">
 
     <div class="product-card" *ngFor="let p of filteredProducts">
@@ -54,7 +52,6 @@
 
       <div class="actions">
 
-        <!-- ЕСЛИ ЭТО ТВОЙ ПРОДУКТ -->
         <ng-container *ngIf="p.owner === currentUser; else otherUser">
 
           <button class="edit" (click)="editProduct(p)">Edit</button>
@@ -62,7 +59,6 @@
 
         </ng-container>
 
-        <!-- ЕСЛИ ЧУЖОЙ -->
         <ng-template #otherUser>
           <button class="contact" (click)="openContact(p)">
             Interested
@@ -77,7 +73,6 @@
 
 </div>
 
-<!-- 🔥 MODAL -->
 <div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()">
 
   <div class="modal" (click)="$event.stopPropagation()">

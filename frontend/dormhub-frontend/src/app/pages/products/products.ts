@@ -7,7 +7,7 @@ import { ChangeDetectorRef } from '@angular/core';
 @Component({
   selector: 'app-products',
   standalone: true,
-  imports: [FormsModule, CommonModule], // 👈 ВАЖНО
+  imports: [FormsModule, CommonModule], 
   templateUrl: './products.html',
   styleUrl: './products.css'
 })
@@ -36,16 +36,16 @@ export class ProductsComponent implements OnInit {
   loadProducts() {
     this.api.getProducts().subscribe((data: any) => {
       this.products = data;
-      this.cd.detectChanges(); // 🔥 ВОТ ЭТО ФИКСИТ ВСЁ
+      this.cd.detectChanges(); 
     });
   }
 
   loadCategories() {
-  this.api.getCategories().subscribe((data: any) => {
-    this.categories = data;
-    this.cd.detectChanges();
-  });
-}
+    this.api.getCategories().subscribe((data: any) => {
+      this.categories = data;
+      this.cd.detectChanges();
+    });
+  }
 
   saveProduct() {
     const product = {
@@ -56,16 +56,26 @@ export class ProductsComponent implements OnInit {
     };
 
     if (this.editingId) {
-      // 🔥 UPDATE
-      this.api.updateProduct(this.editingId, product).subscribe(() => {
-        this.resetForm();
-        this.loadProducts();
+      this.api.updateProduct(this.editingId, product).subscribe({
+        next: () => {
+          this.resetForm();
+          this.loadProducts();
+        },
+        error: (err) => {
+          console.log(err);
+          alert("Failed to update product");
+        }
       });
     } else {
-      // 🔥 CREATE
-      this.api.createProduct(product).subscribe(() => {
-        this.resetForm();
-        this.loadProducts();
+      this.api.createProduct(product).subscribe({
+        next: () => {
+          this.resetForm();
+          this.loadProducts();
+        },
+        error: (err) => {
+          console.log(err);
+          alert("Failed to create product");
+        }
       });
     }
   }
@@ -90,34 +100,34 @@ export class ProductsComponent implements OnInit {
 
 
   selectedRequest: any = null;
-showModal: boolean = false;
+  showModal: boolean = false;
 
-openContact(request: any) {
-  this.selectedRequest = request;
-  this.showModal = true;
-}
-
-closeModal() {
-  this.showModal = false;
-}
-
-filter: string = 'all';
-
-get filteredProducts() {
-
-  if (this.filter === 'my') {
-    return this.products.filter(
-      p => p.owner === this.currentUser
-    );
+  openContact(request: any) {
+    this.selectedRequest = request;
+    this.showModal = true;
   }
 
-  if (this.filter === 'others') {
-    return this.products.filter(
-      p => p.owner !== this.currentUser
-    );
+  closeModal() {
+    this.showModal = false;
   }
 
-  return this.products; // all
-}
+  filter: string = 'all';
+
+  get filteredProducts() {
+
+    if (this.filter === 'my') {
+      return this.products.filter(
+        p => p.owner === this.currentUser
+      );
+    }
+
+    if (this.filter === 'others') {
+      return this.products.filter(
+        p => p.owner !== this.currentUser
+      );
+    }
+
+    return this.products; 
+  }
 
 }

@@ -66,10 +66,8 @@
         ⏱ {{ r.accepted_at | date:'short' }}
       </p>
 
-      <!-- 🔥 ACTIONS -->
       <div class="actions">
 
-        <!-- МОЙ -->
         <ng-container *ngIf="r.owner === currentUser; else otherUser">
 
           <button class="edit" (click)="editRequest(r)">Edit</button>
@@ -77,7 +75,6 @@
 
         </ng-container>
 
-        <!-- ЧУЖОЙ -->
         <ng-template #otherUser>
 
           <button class="accept" *ngIf="r.is_active" (click)="accept(r.id)">
@@ -98,7 +95,6 @@
 
 </div>
 
-<!-- 🔥 MODAL -->
 <div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()">
 
   <div class="modal" (click)="$event.stopPropagation()">

@@ -24,11 +24,9 @@ export class LoginComponent {
     password: this.password
   }).subscribe((res: any) => {
 
-    // 🔥 СОХРАНЯЕМ TOKEN
     localStorage.setItem('access', res.access);
     localStorage.setItem('refresh', res.refresh);
 
-    // можно username тоже
     localStorage.setItem('username', this.username);
 
     this.router.navigate(['/products']);

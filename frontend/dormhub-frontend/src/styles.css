@@ -3,15 +3,12 @@ body {
   font-family: 'Inter', sans-serif;
   background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
 }
-
-/* контейнер */
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
 }
 
-/* заголовки */
 h1, h2 {
   text-align: center;
   font-weight: 600;
@@ -47,7 +44,6 @@ button {
   transition: 0.2s;
 }
 
-/* create / accept */
 .green {
   background: linear-gradient(135deg, #10b981, #059669);
   color: white;
@@ -57,19 +53,16 @@ button {
   opacity: 0.9;
 }
 
-/* edit */
 .blue {
   background: #3b82f6;
   color: white;
 }
 
-/* delete */
 .red {
   background: #ef4444;
   color: white;
 }
 
-/* secondary */
 .gray {
   background: #374151;
   color: white;
