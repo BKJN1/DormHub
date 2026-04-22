@@ -68,3 +68,10 @@ DormHub is a fullstack web application where students can buy, sell, and request
 All API requests are available in:
 
 postman/dormhub_postman.json
+
+## Group members:
+Аргин Бекежан
+Нурдымбек Элизат
+Абилтаев Улан
+Саят Рыстай
+
